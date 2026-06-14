@@ -1,10 +1,10 @@
-// src/App.tsx
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './AuthContext';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import ClassDetails from './pages/ClassDetails'; // 1. Import the new page
 
 // A simple wrapper to protect routes that require authentication
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -28,6 +28,15 @@ function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            } 
+          />
+          {/* 2. Add the dynamic route for individual classes */}
+          <Route 
+            path="/courses/:courseId" 
+            element={
+              <ProtectedRoute>
+                <ClassDetails />
               </ProtectedRoute>
             } 
           />
